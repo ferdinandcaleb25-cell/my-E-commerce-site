@@ -1,4 +1,4 @@
-Options -Indexes
-RewriteEngine On
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteRule ^ index.php [L]
+# Uploaded files are pictures only; never run them as programs.
+<FilesMatch "\.(?!(jpg|png|webp|pdf)$)[^.]+$">
+  Require all denied
+</FilesMatch>
