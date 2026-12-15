@@ -1,0 +1,10 @@
+# If the whole project is uploaded into public_html, send every request to /public
+# so config.php, app/ and storage/ can never be opened in a browser.
+Options -Indexes
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+<IfModule !mod_rewrite.c>
+  Require all denied
+</IfModule>
