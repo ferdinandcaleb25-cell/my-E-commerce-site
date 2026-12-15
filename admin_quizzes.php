@@ -1,0 +1,7 @@
+<div class="wrap block narrow-page"><?php require __DIR__ . '/admin_nav.php' ?>
+<h2><?= $quiz ? 'Edit test' : 'New test' ?></h2><form method="post"><?= csrf() ?><?= field('title', 'Title', $quiz['title'] ?? '') . field('subject', 'Subject', $quiz['subject'] ?? '') . field('minutes', 'Minutes', $quiz['minutes'] ?? 20, 'number') . field('is_published', 'Published', $quiz['is_published'] ?? 0, 'checkbox') ?>
+<button name="do" value="quiz">Save test</button><?php if ($quiz): ?> <button class="ghost" name="do" value="delete">Delete test</button><?php endif ?></form>
+<?php if ($quiz): ?><h2>Add questions</h2><p>One per line: <code>Question | A | B | C | D | correct letter | explanation</code>. Use your own original questions.</p>
+<form method="post"><?= csrf() ?><?= field('lines', 'Questions', '', 'textarea') ?><button name="do" value="import">Add questions</button></form>
+<?php foreach ($questions as $n => $q): ?><form method="post" class="panel"><?= csrf() ?><input type="hidden" name="question_id" value="<?= (int)$q['id'] ?>"><p><?= $n + 1 ?>. <?= e($q['question']) ?> (<?= e(strtoupper($q['answer'])) ?>)</p><button class="ghost" name="do" value="remove">Remove</button></form><?php endforeach ?>
+<?php endif ?><h2>All tests</h2><?php foreach ($quizzes as $z): ?><p><a href="/admin/quizzes?id=<?= (int)$z['id'] ?>"><?= e($z['title']) ?></a> · <?= $z['is_published'] ? 'live' : 'draft' ?></p><?php endforeach ?></div>
